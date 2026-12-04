@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Link2, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import BracketFrame from "../../components/ui/BracketFrame";
 import CipherText from "../../components/ui/CipherText";
-import { motion } from "framer-motion";
 
-const NAV_LINKS = [
+const NAV_LINKS = [];
 
-
-
-];
-
-function Navbar({ logoRef, isLoading }) {
+function Navbar() {
   const [open, setOpen] = useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
 
@@ -41,167 +36,60 @@ function Navbar({ logoRef, isLoading }) {
   }, []);
 
   return (
-<div className="relative h-14 sm:h-20">
-  <header
-    className={`
-      fixed
-      left-0
-      right-0
-      top-0
-      z-50
-      px-4
-      pt-4
-      sm:px-6
-      transition-transform
-      duration-300
-      ease-out
-      ${
-        showNavbar
-          ? "translate-y-0"
-          : "-translate-y-[calc(100%+1rem)]"
-      }
-    `}
-  >
-      <BracketFrame
-        bordered
-        size={10}
-        inset={-5}
-        className="
-          flex
-          h-16
-          items-center
-          justify-between
-          rounded-xl
-          border
-          border-dashed
-          border-[var(--border)]
-          bg-[var(--background)]
-          px-5
+    <div className="relative h-14 sm:h-20">
+      <header
+        className={`
+          fixed
+          left-0
+          right-0
+          top-0
+          z-50
+          px-4
+          pt-4
           sm:px-6
-        "
+          transition-transform
+          duration-300
+          ease-out
+          ${
+            showNavbar
+              ? "translate-y-0"
+              : "-translate-y-[calc(100%+1rem)]"
+          }
+        `}
       >
-    
-
-<Link
-  to="/"
-  className="flex items-center gap-2 font-display font-semibold tracking-tight"
->
-  <img
-    ref={logoRef}
-    height={25}
-    width={25}
-    src="/favicon.svg"
-    alt=""
-    style={{
-      opacity: isLoading ? 0 : 1,
-    }}
-  />
-
-  LinksHub
-</Link>
-
-
-
-        {/* Desktop navigation */}
-        <nav className="hidden items-center gap-7 font-display text-sm md:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="
-                text-[var(--muted)]
-                transition-colors
-                hover:text-[var(--foreground)]
-              "
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Desktop actions */}
-        <div className="hidden items-center gap-2 font-display text-sm md:flex">
-          <Link
-            to="/login"
-            className="
-              px-4
-              py-2
-              text-[var(--muted)]
-              transition-colors
-              hover:text-[var(--foreground)]
-            "
-          >
-            Sign in
-          </Link>
-
-          <Link
-            to="/register"
-            className="
-              group
-              flex
-              items-center
-              gap-1.5
-              border
-              border-[var(--foreground)]
-              px-4
-              py-2
-              text-[var(--foreground)]
-              transition-colors
-              hover:bg-[var(--foreground)]
-              hover:text-[var(--background)]
-            "
-          >
-            <CipherText>Get started</CipherText>
-
-            <ArrowUpRight
-              size={14}
-              className="
-                transition-transform
-                group-hover:-translate-y-0.5
-                group-hover:translate-x-0.5
-              "
-            />
-          </Link>
-        </div>
-
-        {/* Mobile button */}
-        <button
-          type="button"
-          className="text-[var(--foreground)] md:hidden"
-          onClick={() => setOpen((value) => !value)}
-          aria-label={open ? "Close menu" : "Open menu"}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </BracketFrame>
-
-      {/* Mobile menu */}
-      {open && (
-        <div
+        <BracketFrame
+          bordered
+          size={10}
+          inset={-5}
           className="
-            mt-2
+            flex
+            h-16
+            items-center
+            justify-between
+            rounded-xl
             border
             border-dashed
             border-[var(--border)]
             bg-[var(--background)]
             px-5
-            py-5
-            font-display
-            text-sm
-            md:hidden
+            sm:px-6
           "
         >
-          <nav className="flex flex-col">
+          <Link
+            to="/"
+            className="flex items-center gap-2 font-display font-semibold tracking-tight"
+          >
+            <img height={25} width={25} src="/favicon.svg" alt="" />
+            LinksHub
+          </Link>
+
+          {/* Desktop navigation */}
+          <nav className="hidden items-center gap-7 font-display text-sm md:flex">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setOpen(false)}
                 className="
-                  border-b
-                  border-dashed
-                  border-[var(--border)]
-                  py-3
                   text-[var(--muted)]
                   transition-colors
                   hover:text-[var(--foreground)]
@@ -212,18 +100,13 @@ function Navbar({ logoRef, isLoading }) {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3 pt-4">
+          {/* Desktop actions */}
+          <div className="hidden items-center gap-2 font-display text-sm md:flex">
             <Link
               to="/login"
-              onClick={() => setOpen(false)}
               className="
-                flex-1
-                border
-                border-dashed
-                border-[var(--border)]
                 px-4
-                py-2.5
-                text-center
+                py-2
                 text-[var(--muted)]
                 transition-colors
                 hover:text-[var(--foreground)]
@@ -234,28 +117,125 @@ function Navbar({ logoRef, isLoading }) {
 
             <Link
               to="/register"
-              onClick={() => setOpen(false)}
               className="
-                flex-1
+                group
+                flex
+                items-center
+                gap-1.5
                 border
                 border-[var(--foreground)]
                 px-4
-                py-2.5
-                text-center
+                py-2
                 text-[var(--foreground)]
                 transition-colors
                 hover:bg-[var(--foreground)]
                 hover:text-[var(--background)]
               "
             >
-              Get started
+              <CipherText>Get started</CipherText>
+
+              <ArrowUpRight
+                size={14}
+                className="
+                  transition-transform
+                  group-hover:-translate-y-0.5
+                  group-hover:translate-x-0.5
+                "
+              />
             </Link>
           </div>
-        </div>
-      )}
-    </header>
- </div>
-    
+
+          {/* Mobile button */}
+          <button
+            type="button"
+            className="text-[var(--foreground)] md:hidden"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </BracketFrame>
+
+        {/* Mobile menu */}
+        {open && (
+          <div
+            className="
+              mt-2
+              border
+              border-dashed
+              border-[var(--border)]
+              bg-[var(--background)]
+              px-5
+              py-5
+              font-display
+              text-sm
+              md:hidden
+            "
+          >
+            <nav className="flex flex-col">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="
+                    border-b
+                    border-dashed
+                    border-[var(--border)]
+                    py-3
+                    text-[var(--muted)]
+                    transition-colors
+                    hover:text-[var(--foreground)]
+                  "
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-3 pt-4">
+              <Link
+                to="/login"
+                onClick={() => setOpen(false)}
+                className="
+                  flex-1
+                  border
+                  border-dashed
+                  border-[var(--border)]
+                  px-4
+                  py-2.5
+                  text-center
+                  text-[var(--muted)]
+                  transition-colors
+                  hover:text-[var(--foreground)]
+                "
+              >
+                Sign in
+              </Link>
+
+              <Link
+                to="/register"
+                onClick={() => setOpen(false)}
+                className="
+                  flex-1
+                  border
+                  border-[var(--foreground)]
+                  px-4
+                  py-2.5
+                  text-center
+                  text-[var(--foreground)]
+                  transition-colors
+                  hover:bg-[var(--foreground)]
+                  hover:text-[var(--background)]
+                "
+              >
+                Get started
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
+    </div>
   );
 }
 
